@@ -27,5 +27,10 @@ public class UserEntity {
     @Column(unique = true, nullable = false)
     private String email;
 
+    private String phoneNumber;
+
+    private String oblast;
+
+    private String city;
 
 }

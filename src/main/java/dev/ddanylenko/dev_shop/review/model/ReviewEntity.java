@@ -1,6 +1,5 @@
 package dev.ddanylenko.dev_shop.review.model;
 
-import dev.ddanylenko.dev_shop.category.model.CategoryEntity;
 import dev.ddanylenko.dev_shop.good.model.GoodEntity;
 import dev.ddanylenko.dev_shop.user.model.UserEntity;
 import jakarta.persistence.*;

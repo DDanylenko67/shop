@@ -17,5 +17,18 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public long id;
 
+    @Column(nullable = false)
+    private String phoneNumber;
 
+    @Column(nullable = false)
+    private String oblast;
+
+    @Column(nullable = false)
+    private String city;
+
+    @Column(nullable = false)
+    private String fullName;
+
+    @Enumerated(EnumType.STRING)
+    private OrderStatus status;
 }
