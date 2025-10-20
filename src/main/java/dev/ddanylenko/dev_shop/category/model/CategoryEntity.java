@@ -1,13 +1,10 @@
 package dev.ddanylenko.dev_shop.category.model;
 
-import dev.ddanylenko.dev_shop.good.model.GoodEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -15,7 +12,7 @@ import java.util.List;
 @Setter
 @Entity
 @Table(name = "category")
-public class CategoriesEntity {
+public class CategoryEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

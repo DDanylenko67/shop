@@ -1,6 +1,6 @@
 package dev.ddanylenko.dev_shop.good.model;
 
-import dev.ddanylenko.dev_shop.category.model.CategoriesEntity;
+import dev.ddanylenko.dev_shop.category.model.CategoryEntity;
 import dev.ddanylenko.dev_shop.review.model.ReviewEntity;
 import jakarta.persistence.*;
 
@@ -47,6 +47,6 @@ public class GoodEntity {
             joinColumns = @JoinColumn(name = "goods_id"),
             inverseJoinColumns = @JoinColumn(name = "category_id")
     )
-    private List<CategoriesEntity> categories = new ArrayList<>();
+    private List<CategoryEntity> categories = new ArrayList<>();
 }
 
