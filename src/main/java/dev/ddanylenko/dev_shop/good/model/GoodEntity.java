@@ -22,10 +22,10 @@ public class GoodEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    @Column(name = "name", nullable = false)
+    @Column(name = "name", nullable = false, columnDefinition = "TEXT")
     private String name;
 
-    @Column(name ="description", nullable = false)
+    @Column(name ="description", nullable = false, columnDefinition = "TEXT")
     private String description;
 
     @Column(name = "price", nullable = false)
@@ -33,6 +33,7 @@ public class GoodEntity {
 
     private boolean IsDiscount = false;
 
+    @Column(name = "price", nullable = true)
     private double newPrice;
 
     @Embedded
