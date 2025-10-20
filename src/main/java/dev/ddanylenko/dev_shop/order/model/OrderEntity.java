@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -15,10 +17,15 @@ import lombok.Setter;
 public class OrderEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    public long id;
+    public Long id;
 
     @Column(nullable = false)
     private String phoneNumber;
+
+    @Column(nullable = false)
+    private LocalDateTime dateOfCreate;
+
+    private LocalDateTime dateOfStatusUpdate;
 
     @Column(nullable = false)
     private String oblast;

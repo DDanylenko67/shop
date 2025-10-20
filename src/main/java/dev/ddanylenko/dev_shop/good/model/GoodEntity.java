@@ -21,7 +21,7 @@ import java.util.List;
 public class GoodEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
     @Column(name = "name", nullable = false, columnDefinition = "TEXT")
     private String name;
 
@@ -29,12 +29,12 @@ public class GoodEntity {
     private String description;
 
     @Column(name = "price", nullable = false)
-    private double price;
+    private Double price;
 
-    private boolean IsDiscount = false;
+    private Boolean IsDiscount = false;
 
     @Column(name = "price", nullable = true)
-    private double newPrice;
+    private Double newPrice;
 
     @Embedded
     private Images images;

@@ -17,7 +17,7 @@ import lombok.Setter;
 public class ReviewEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
     @Column(name = "content")
     private String content;
