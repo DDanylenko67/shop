@@ -27,7 +27,7 @@ public class ReviewEntity {
     private UserEntity userEntity;
 
     @ManyToOne
-    @JoinTable(name ="good_id")
+    @JoinColumn(name = "goods_id")
     private GoodEntity good;
 
     @Enumerated(EnumType.STRING)
