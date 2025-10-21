@@ -34,41 +34,39 @@ public class GoodService {
 
     public GoodEntity createGoodEntity(GoodDto goodDto) {
         logger.info("Creating good: {}", goodDto);
-        if(goodDto.getId() != null){
-            throw new EntityNotFoundException("Id should be null!");
-        }
+        checkValues(goodDto);
         GoodEntity entity = GoodMapper.GoodDtoToGoodEntity(goodDto);
         return goodRepository.save(entity);
     }
 
     public GoodEntity updateGoodEntity(GoodDto goodDto) {
         logger.info("Updating good: {}", goodDto);
+        checkValues(goodDto);
         GoodEntity entity = findById(goodDto.getId());
-        if(entity.getName() == null){
-            throw new EntityNotFoundException("Name should not be null!");
-        }
-        if(entity.getDescription() == null){
-            throw new EntityNotFoundException("Description should not be null!");
-        }
-        if(entity.getPrice() == null){
-            throw new EntityNotFoundException("Price should not be null!");
-        }
-        if(entity.getCategories() == null){
-            throw new EntityNotFoundException("Categories should not be null!");
-        }
-        entity.setName(goodDto.getName());
-        entity.setDescription(goodDto.getDescription());
-        entity.setPrice(goodDto.getPrice());
-        entity.setNewPrice(goodDto.getNewPrice());
-        entity.setIsDiscount(goodDto.getIsDiscount());
-        entity.setReviewEntities(goodDto.getReviewEntities());
-        entity.setCategories(goodDto.getCategories());
-        entity.setImages(goodDto.getImages());
+        entity = GoodMapper.GoodDtoToGoodEntity(goodDto);
         return goodRepository.save(entity);
     }
 
+    public void checkValues(GoodDto goodDto) {
+        logger.info("Checking if good with id {} is valid", goodDto.getId());
+        if(goodDto.getId() != null){
+            throw new EntityNotFoundException("Id should be null!");
+        }
+        if(goodDto.getPrice() < 0){
+            throw new IllegalArgumentException("Price should be greater than zero!");
+        }
+        if(goodDto.getIsDiscount()){
+            if(goodDto.getNewPrice() < 0){
+                throw new IllegalArgumentException("New price with discount should be greater than zero!");
+            }
+        }
+        if(goodDto.getCategories().size() < 2){
+            throw new IllegalArgumentException("Good should have at least two categories!");
+        }
+    }
 
     public GoodEntity findById(long id){
         return goodRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Wasn't  founded good with id: " + id));
     }
+
 }

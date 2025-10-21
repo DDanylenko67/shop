@@ -1,15 +1,20 @@
 package dev.ddanylenko.dev_shop.order.service;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import dev.ddanylenko.dev_shop.category.model.CategoryEntity;
 import dev.ddanylenko.dev_shop.order.model.OrderDto;
 import dev.ddanylenko.dev_shop.order.model.OrderEntity;
 import dev.ddanylenko.dev_shop.order.model.OrderMapper;
+import dev.ddanylenko.dev_shop.order.model.OrderStatus;
 import dev.ddanylenko.dev_shop.order.repository.OrderRepository;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -39,19 +44,14 @@ public class OrderService {
             throw new IllegalArgumentException("Order id should be null");
         }
         OrderEntity orderEntity = OrderMapper.OrderDtoToOrderEntity(orderDto);
+        orderEntity.setStatus(OrderStatus.CREATED);
         return orderRepository.save(orderEntity);
     }
 
     public OrderEntity updateOrder(OrderDto orderDto) {
         logger.info("Updating order {}", orderDto);
         OrderEntity orderEntity = findById(orderDto.getId());
-        orderEntity.setOblast(orderDto.getOblast());
-        orderEntity.setCity(orderDto.getCity());
-        orderEntity.setStatus(orderDto.getStatus());
-        orderEntity.setFullName(orderDto.getFullName());
-        orderEntity.setDateOfStatusUpdate(orderDto.getDateOfStatusUpdate());
-        orderEntity.setDateOfCreate(orderDto.getDateOfCreate());
-        orderEntity.setPhoneNumber(orderDto.getPhoneNumber());
+        orderEntity = OrderMapper.OrderDtoToOrderEntity(orderDto);
         return orderRepository.save(orderEntity);
     }
 

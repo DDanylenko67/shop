@@ -1,7 +1,10 @@
 package dev.ddanylenko.dev_shop.order.model;
 
-public enum OrderStatus {
+import lombok.ToString;
 
+@ToString
+public enum OrderStatus {
+    CREATED,
     PROCESSING,
     PACKING,
     DELIVERED,

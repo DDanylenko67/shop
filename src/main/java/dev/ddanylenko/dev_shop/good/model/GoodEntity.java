@@ -4,10 +4,7 @@ import dev.ddanylenko.dev_shop.category.model.CategoryEntity;
 import dev.ddanylenko.dev_shop.review.model.ReviewEntity;
 import jakarta.persistence.*;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +14,7 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
+@ToString
 @Table(name = "goods")
 public class GoodEntity {
     @Id

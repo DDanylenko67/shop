@@ -2,12 +2,8 @@ package dev.ddanylenko.dev_shop.good.model;
 
 import dev.ddanylenko.dev_shop.category.model.CategoryEntity;
 import dev.ddanylenko.dev_shop.review.model.ReviewEntity;
-import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +12,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString
 public class GoodDto {
 
     private Long id;

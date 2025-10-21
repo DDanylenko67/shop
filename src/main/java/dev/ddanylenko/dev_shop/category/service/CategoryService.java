@@ -33,26 +33,21 @@ public class CategoryService {
 
     public CategoryEntity createCategory(CategoryDTO category){
         logger.info("Creating category {}", category.getName());
-        CategoryEntity categoryEntity = CategoryMapper.CategoryDtoToCategoryEntity(category);
-        if(categoryEntity.getId() != null){
-            throw new IllegalArgumentException("Id should be null. But has been found id = " + categoryEntity.getId());
+        if(category.getId() != null){
+            throw new IllegalArgumentException("Id should be null. But has been found id = " + category.getId());
         }
+        CategoryEntity categoryEntity = CategoryMapper.CategoryDtoToCategoryEntity(category);
         return categoryRepository.save(categoryEntity);
     }
 
     public CategoryEntity updateCategory(CategoryDTO categoryDTO){
         logger.info("Updating category {}", categoryDTO.getName());
-        if(categoryDTO.getName() == null){
-            throw new IllegalArgumentException("Name should not be null");
-        }
         CategoryEntity categoryEntity = findById(categoryDTO.getId());
-        categoryEntity.setName(categoryDTO.getName());
-        categoryEntity.setMainCategory(categoryDTO.isMainCategory());
+        categoryEntity = CategoryMapper.CategoryDtoToCategoryEntity(categoryDTO);
         return categoryRepository.save(categoryEntity);
     }
 
     public CategoryEntity findById(long id){
         return categoryRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Wasn't  founded category with id: " + id));
     }
-
 }
